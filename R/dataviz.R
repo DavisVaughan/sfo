@@ -61,8 +61,8 @@ sankey_ly <- function(x, cat_cols, num_col, title = NULL){
   df <- lapply(1:(base::length(cat_cols) - 1), function(i){
     df <- NULL
     df <- x %>%
-      dplyr::group_by_(s = cat_cols[i], t = cat_cols[i + 1]) %>%
-      dplyr::summarise_(.dots = stats::setNames(paste("sum(", num_col, ",na.rm = TRUE)", sep = ""), "total")) %>%
+      dplyr::group_by(s = .data[[cat_cols[i]]], t = .data[[cat_cols[i + 1]]]) %>%
+      dplyr::summarise(total = sum(.data[[num_col]], na.rm = TRUE), .groups = "drop") %>%
       dplyr::left_join(map %>% dplyr::select(s = cat, source = index), by = "s") %>%
       dplyr::left_join(map %>% dplyr::select(t = cat, target = index), by = "t")
 
