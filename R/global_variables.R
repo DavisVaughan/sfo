@@ -3,3 +3,6 @@ globalVariables(
     "passenger_count",
     "landing_count",
     "total_landed_weight"))
+
+#' @importFrom rlang .data
+NULL
